@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gray-900: #1F2937;
+  --color-brand-gray-800: #374151;
+  --color-brand-gray-700: #4B5563;
+  --color-brand-gray-600: #6B7280;
+  --color-brand-gray-500: #9CA3AF;
+  --color-brand-gray-400: #D1D5DB;
+  --color-brand-gray-300: #E5E7EB;
+  --color-brand-gray-200: #F3F4F6;
+  --color-brand-gray-100: #F9FAFB;
+  --color-brand-yellow-500: #FBBF24;
+  --color-brand-yellow-400: #FCD34D;
+  --color-brand-yellow-600: #D97706;
+  --color-brand-yellow-300: #FDE68A;
+  --color-brand-yellow-100: #FEF3C7;
+  --font-family-sans: 'Inter', sans-serif;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1F2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FBBF24;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D97706;
+}
+
+/* Base body styles */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #1F2937;
+  overflow-x: hidden;
+}
+
+/* Glass morphism utility */
+.glass {
+  background: rgba(31, 41, 55, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #FBBF24 0%, #FDE68A 50%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated underline */
+.animated-underline {
+  position: relative;
+}
+
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #FBBF24;
+  transition: width 0.3s ease;
+}
+
+.animated-underline:hover::after {
+  width: 100%;
+}
+
+/* Lightbox overlay */
+.lightbox-overlay {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Pulse animation for WhatsApp button */
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.whatsapp-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25D366;
+  animation: pulse-ring 1.5s ease-out infinite;
+  z-index: -1;
+}
